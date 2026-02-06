@@ -1,0 +1,150 @@
+from tkinter import *
+import math
+
+# ----------------font----------------------
+font = ("times new roman", 18, "bold")
+
+root = Tk()
+root.title("Scientific Calculator")
+root.configure(bg="black")
+
+equation = StringVar()
+
+#--------------------------function----------------------
+def set_number(num):
+    equation.set(equation.get() + str(num))
+
+def clear():
+    equation.set("")
+
+def backspace():
+    eq = equation.get()
+    equation.set(eq[:-1])
+
+def calc_eq():
+    try:
+        result = eval(equation.get())
+        equation.set(result)
+    except:
+        equation.set("Error")
+
+def set_operator(op):
+    eq = equation.get()
+    if eq and eq[-1] in "+-*/":
+        equation.set(eq[:-1] + op)
+    else:
+        equation.set(eq + op)
+
+def sci_function(func):
+    try:
+        value = float(equation.get())
+
+        if func == "sin":
+            equation.set(math.sin(math.radians(value)))
+
+        elif func == "cos":
+            equation.set(math.cos(math.radians(value)))
+
+        elif func == "tan":
+            equation.set(math.tan(math.radians(value)))
+
+        elif func == "log":
+            equation.set(math.log10(value))
+
+        elif func == "ln":
+            equation.set(math.log(value))
+
+        elif func == "sqrt":
+            equation.set(math.sqrt(value))
+
+        elif func == "x2":
+            equation.set(value**2)
+
+        elif func == "1/x":
+            equation.set(1/value)
+
+        elif func == "exp":
+            equation.set(math.exp(value))
+
+        elif func == "abs":
+            equation.set(abs(value))
+
+        elif func == "+/-":
+            equation.set(-value)
+
+        elif func == "pi":
+            equation.set(math.pi)
+
+        elif func == "e":
+            equation.set(math.e)
+
+    except:
+        equation.set("Error")
+
+# ---------------screen--------------
+screen = Entry(root, textvariable=equation, font=font, bd=10,
+               relief=RIDGE, bg="#1c1c1c", fg="white", justify='right')
+screen.grid(row=0, column=0, columnspan=6, ipadx=8, ipady=25, pady=10)
+
+# ----------- colors ----------------
+num_color = "#2c2c2c"
+op_color = "#2ecc71"
+eq_color = "#27ae60"
+func_color = "#34495e"
+
+# ---------------- buttonns ----------------
+buttons = [
+    ("C", clear, func_color),
+    ("<-", backspace, func_color),
+    ("(", lambda: set_number("("), func_color),
+    (")", lambda: set_number(")"), func_color),
+    ("%", lambda: set_operator("%"), func_color),
+    ("/", lambda: set_operator("/"), op_color),
+    ("sin", lambda: sci_function("sin"), func_color),
+    ("cos", lambda: sci_function("cos"), func_color),
+    ("tan", lambda: sci_function("tan"), func_color),
+    ("√", lambda: sci_function("sqrt"), func_color),
+    ("x²", lambda: sci_function("x2"), func_color),
+    ("*", lambda: set_operator("*"), op_color),
+    ("ln", lambda: sci_function("ln"), func_color),
+    ("log", lambda: sci_function("log"), func_color),
+    ("1/x", lambda: sci_function("1/x"), func_color),
+    ("x^y", lambda: set_operator("**"), func_color),
+    ("e^x", lambda: sci_function("exp"), func_color),
+    ("-", lambda: set_operator("-"), op_color),
+    ("7", lambda: set_number(7), num_color),
+    ("8", lambda: set_number(8), num_color),
+    ("9", lambda: set_number(9), num_color),
+    ("π", lambda: sci_function("pi"), func_color),
+    ("e", lambda: sci_function("e"), func_color),
+    ("+", lambda: set_operator("+"), op_color),
+    ("4", lambda: set_number(4), num_color),
+    ("5", lambda: set_number(5), num_color),
+    ("6", lambda: set_number(6), num_color),
+    ("+/-", lambda: sci_function("+/-"), func_color),
+    ("|x|", lambda: sci_function("abs"), func_color),
+    ("=", calc_eq, eq_color),
+    ("1", lambda: set_number(1), num_color),
+    ("2", lambda: set_number(2), num_color),
+    ("3", lambda: set_number(3), num_color),
+    (".", lambda: set_number("."), num_color),
+    ("0", lambda: set_number(0), num_color),
+]
+
+row = 1
+col = 0
+for (text, func, color) in buttons:
+    (Button(root, text=text, font=font,
+           width=5, height=2,
+           fg="white",bg=color,
+           activebackground="#7f8c8d",
+           command=func)
+     .grid(row=row, column=col,
+           padx=2, pady=2))
+
+    col += 1
+    if col > 5:
+        col = 0
+        row += 1
+
+root.mainloop()
