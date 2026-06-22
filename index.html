@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kio Burger | کیو برگر</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <span class="logo-badge">Q</span>
+            <span>Kio Burger</span>
+        </div>
+
+        <nav class="nav">
+            <a href="#home" class="nav-link active" data-page="home">خانه</a>
+            <a href="#menu" class="nav-link" data-page="menu">منو</a>
+            <a href="#about" class="nav-link" data-page="about">درباره ما</a>
+            <a href="#contact" class="nav-link" data-page="contact">تماس با ما</a>
+            <a href="#cart" class="nav-link" data-page="cart">سبد خرید <span id="cartCount">0</span></a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Home -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>طعمی که یادش می‌مونه</h1>
+                    <p>کیو برگر، فست‌فود حرفه‌ای با منوی متنوع، کیفیت بالا و تجربه سفارش سریع</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" data-goto="menu">مشاهده منو</button>
+                        <button class="btn btn-secondary" data-goto="contact">ثبت سفارش</button>
+                    </div>
+                </div>
+            </div>
+
+            <section class="features">
+                <div class="feature-card">
+                    <h3>کیفیت عالی</h3>
+                    <p>مواد تازه و طعم حرفه‌ای</p>
+                </div>
+                <div class="feature-card">
+                    <h3>سفارش سریع</h3>
+                    <p>افزودن به سبد خرید با یک کلیک</p>
+                </div>
+                <div class="feature-card">
+                    <h3>منوی متنوع</h3>
+                    <p>برگر، پیتزا، سوخاری و نوشیدنی</p>
+                </div>
+            </section>
+        </section>
+
+        <!-- Menu -->
+        <section id="menu" class="page">
+            <div class="section-header">
+                <h2>منوی غذاها</h2>
+                <p>غذای مورد علاقه‌ات را پیدا کن</p>
+            </div>
+
+            <div class="menu-controls">
+                <input type="text" id="searchInput" placeholder="جستجوی غذا..." />
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">همه</button>
+                    <button class="filter-btn" data-filter="burger">برگر</button>
+                    <button class="filter-btn" data-filter="pizza">پیتزا</button>
+                    <button class="filter-btn" data-filter="fried">سوخاری</button>
+                    <button class="filter-btn" data-filter="drink">نوشیدنی</button>
+                </div>
+            </div>
+
+            <div id="menuGrid" class="menu-grid"></div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="page">
+            <div class="section-header">
+                <h2>درباره کیو برگر</h2>
+            </div>
+            <div class="about-box">
+                <p>
+                    کیو برگر یک برند فست‌فود مدرن است که با هدف ارائه غذاهای باکیفیت،
+                    محیط حرفه‌ای و تجربه سفارش سریع طراحی شده است.
+                </p>
+                <p>
+                    این وب‌سایت به‌صورت دیتا-محور ساخته شده و قابلیت توسعه برای بیش از ۵۰ آیتم غذایی را دارد.
+                </p>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="page">
+            <div class="section-header">
+                <h2>تماس با ما</h2>
+            </div>
+
+            <div class="contact-box">
+                <p>📍 آدرس: تهران، خیابان اصلی، پلاک ۱۲</p>
+                <p>📞 تلفن: ۰۲۱-۱۲۳۴۵۶۷۸</p>
+                <p>📧 ایمیل: info@qburger.com</p>
+            </div>
+        </section>
+
+        <!-- Cart -->
+        <section id="cart" class="page">
+            <div class="section-header">
+                <h2>سبد خرید</h2>
+            </div>
+
+            <div id="cartItems" class="cart-items"></div>
+
+            <div class="cart-summary">
+                <h3>جمع کل: <span id="cartTotal">0</span> تومان</h3>
+                <button class="btn btn-primary" id="checkoutBtn">ثبت نهایی سفارش</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
